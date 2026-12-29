@@ -1,8 +1,8 @@
 {
-  "name": "Julius Yu",
+  "name": "Jett Huang",
   "headline": "網路工程師｜IT 基礎架構",
   "intro": "專注於企業網路、資訊安全與 IT 基礎架構。從架構規劃、設備建置與移轉，到現場故障排除，記錄實務專案與技術經驗。",
-  "github": "https://github.com/JuliusYu327",
+  "github": "https://github.com/Jett-0723",
   "featured": "enterprise-next-gen-firewall",
   "projects": {
     "enterprise-next-gen-firewall": {"title":"Palo Alto 次世代防火牆汰換","category":"資訊安全","categories":["security","network"],"tech":"Palo Alto · App-ID · VPN"},

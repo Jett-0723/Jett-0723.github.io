@@ -1,4 +1,4 @@
-# Julius Yu｜個人作品集
+# Jett Huang｜個人作品集
 
 企業網路、資安與 IT 基礎架構專案作品集。此版本已將原始 Hugo 專案的六篇案例、圖片與個人資料轉成可直接供 GitHub Pages 服務的靜態網站，不需要在 GitHub 安裝 Hugo、Go 或主題模組。
 
@@ -13,12 +13,12 @@ python -m http.server 8000 --directory docs
 
 ## 發布到 GitHub Pages
 
-1. 在 GitHub 建立 Public repository，若使用原帳號的個人網站，建議命名為 `JuliusYu327.github.io`。若該 repository 已存在，先備份並確認是否要用本 ZIP 的版本替換原本檔案。
+1. 在 GitHub 建立 Public repository，若使用你的個人網站，建議命名為 `Jett-0723.github.io`。若該 repository 已存在，先備份並確認是否要用本 ZIP 的版本替換原本檔案。
 2. 將本 ZIP 解壓縮，將內部的 `docs/`、`content/`、`site-assets/`、`profile.json`、`build.py`、`requirements.txt`、`README.md` 放在 repository 根目錄。不要將 ZIP 整包原樣上傳，也不要多套一層資料夾。請確保 `docs/.nojekyll` 也有提交。
 3. 如果從舊 Hugo repository 遷移，停用或移除舊的 `.github/workflows/hugo.yml`，避免與新的 Pages 發布方式混淆。另行保留舊版作為備份。
 4. 進入 repository 的 Settings → Pages，在 Build and deployment 區域選擇 **Deploy from a branch**。
 5. 選擇 Branch：`main`、Folder：`/docs`，按 Save。
-6. 待 GitHub 完成發布後，於 Settings → Pages 查看網站網址。若 repo 名稱是 `JuliusYu327.github.io`，預期網址為 `https://juliusyu327.github.io/`；其他 repo 名稱則會有子路徑，本網站也支援相對路徑部署。
+6. 待 GitHub 完成發布後，於 Settings → Pages 查看網站網址。若 repo 名稱是 `Jett-0723.github.io`，預期網址為 `https://jett-0723.github.io/`；其他 repo 名稱則會有子路徑，本網站也支援相對路徑部署。
 
 ## 更新自己的作品
 

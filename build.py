@@ -11,6 +11,7 @@ OUT=ROOT/'docs'
 ASSETS=ROOT/'site-assets'
 PROFILE=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
 NAME=PROFILE['name']; GH=PROFILE['github']
+MARK="".join(word[0].upper() for word in NAME.split() if word)[:2]
 PROJECTS=PROFILE['projects']
 def esc(v): return html.escape(str(v), quote=True)
 def read_md(path):
@@ -46,7 +47,7 @@ def page(prefix,active,title,description,main):
 <script src="{prefix}portfolio.js" defer></script>
 </head>
 <body><a class="skip" href="#main">跳至主要內容</a>
-<header class="site-header"><div class="wrap nav"><a href="{prefix}index.html" class="brand"><span class="mark">JY</span>{esc(NAME)}</a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">選單 ☰</button><nav class="nav-links" id="main-nav" aria-label="主選單">{nav}<a class="github" href="{esc(GH)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a href="{prefix}index.html" class="brand"><span class="mark">{esc(MARK)}</span>{esc(NAME)}</a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">選單 ☰</button><nav class="nav-links" id="main-nav" aria-label="主選單">{nav}<a class="github" href="{esc(GH)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div></header>
 <main id="main" class="wrap">{main}</main>
 <footer class="footer"><div class="wrap"><span>© {esc(NAME)} · IT Infrastructure &amp; Cybersecurity</span><a href="{esc(GH)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 </body></html>'''
