@@ -1,8 +1,15 @@
 {
   "name": "Jett Huang",
   "headline": "網路工程師｜IT 基礎架構",
-  "intro": "記錄企業網路、資訊安全與 IT 基礎架構的技術實務。從架構規劃到問題排除，持續整理自己的專案與學習紀錄。",
+  "intro": "專注於企業網路、資訊安全與 IT 基礎架構。從架構規劃、設備建置與移轉，到現場故障排除，記錄實務專案與技術經驗。",
   "github": "https://github.com/Jett-0723",
-  "featured": "",
-  "projects": {}
+  "featured": "enterprise-next-gen-firewall",
+  "projects": {
+    "enterprise-next-gen-firewall": {"title":"Palo Alto 次世代防火牆汰換","category":"資訊安全","categories":["security","network"],"tech":"Palo Alto · App-ID · VPN"},
+    "restaurant-network-security-storage": {"title":"網路安全與集中儲存改善","category":"網路與基礎架構","categories":["network","security","infra"],"tech":"NGFW · Aruba · Synology"},
+    "biotech-ipo-infrastructure": {"title":"IPO 前期地雲混合架構","category":"基礎架構","categories":["infra","security"],"tech":"Fortinet · Microsoft 365 · NAS"},
+    "core-network-ha": {"title":"FortiGate 防火牆 HA 建置","category":"高可用企業網路","categories":["network","security"],"tech":"FortiGate HA · FortiSwitch MCLAG"},
+    "office-network-optimization": {"title":"多樓層 OA 網路優化","category":"企業網路","categories":["network"],"tech":"Aruba · STP · VLAN"},
+    "firewall-refresh": {"title":"防火牆汰換與多據點 VPN 復原","category":"資訊安全","categories":["security","network"],"tech":"FortiGate · SD-WAN · IPsec"}
+  }
 }

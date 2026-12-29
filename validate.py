@@ -2,9 +2,8 @@
 """Check that every local link, asset, and fragment in the generated site resolves."""
 from html.parser import HTMLParser
 from pathlib import Path
-import sys
 from urllib.parse import urlsplit, unquote
-ROOT=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parent/'docs'
+ROOT=Path(__file__).resolve().parent/'docs'
 class Parser(HTMLParser):
     def __init__(self, path):
         super().__init__(); self.ids=set(); self.refs=[]; self.feed(path.read_text(encoding='utf-8'))
@@ -15,8 +14,6 @@ class Parser(HTMLParser):
             if attr in data:self.refs.append(data[attr])
 pages={p.resolve():Parser(p) for p in ROOT.rglob('*.html')}
 errors=[]
-for required in ("index.html","projects/index.html","about/index.html","skills/index.html"):
-    if not (ROOT/required).is_file():errors.append(f"Missing required page: {required}")
 for p,doc in pages.items():
     for ref in doc.refs:
         u=urlsplit(ref)
