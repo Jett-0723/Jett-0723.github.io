@@ -1,30 +1,24 @@
 ---
-title: "技術"
-description: "企業網路、資安、系統虛擬化與儲存方案。"
-showTableOfContents: false
-showHero: false
+title: "技術領域"
+description: "作品集將逐步收錄以下技術領域的實務與學習紀錄。"
 ---
 
-## 網路與資安
+## 企業網路
 
-TCP/IP、Firewall、Switch、CCNA、Access Point、Policy、VLAN、FortiLink、HA、MCLAG、LACP、日誌分析、韌體升級與異常救援
+網路架構、交換與路由、VLAN、無線網路、高可用性。
+
+## 資訊安全
+
+防火牆、VPN、網路分區、安全政策與日誌分析。
 
 ## 系統與虛擬化
 
-ProxmoxVE、KVM、Linux與 Windows Server
+Windows Server、Linux、虛擬化平台與企業基礎服務。
 
-## 儲存與方案
+## 儲存與備份
 
-SAN、NAS、CCTV、NVR、VMS 、ISCSI、RAID、Hot Spare基礎架構規劃
+NAS、SAN、儲存架構與資料保護。
 
-## 硬體
+## 建置與維運
 
-工作站規劃、組裝檢測
-
-## 建置與維運文件
-
-網路拓樸圖、IP／VLAN／連接埠對照表、設定備份、施工與回復計畫、測試驗收紀錄
-
-## 品牌
-
-Fortinet、Paloalto、HPE、Lenovo、HPE Aruba、Synology、ShareTech、ASUS、HP、MSI
+設備建置、服務移轉、連線排查、測試驗證與技術文件。
