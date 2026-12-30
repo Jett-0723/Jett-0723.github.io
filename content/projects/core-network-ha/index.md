@@ -72,12 +72,15 @@ FortiSwitch 424E 系列的 10G SFP+ 介面數量有限，原先規劃已占滿�
 
 施工以逐步納管、確認連線狀態、建立 ICL Trunk、檢查 MCLAG 對等狀態為原則。兩台目標核心交換器成功被 FortiGate 納管，施工紀錄中的 MCLAG 診斷畫面也顯示 ICL 資訊、對等交換器與正常收送的 Keepalive 計數。
 
-<details class="case-docs" open><summary>展開核心交換器實際施工畫面</summary>
-<div class="hv-gallery-grid">
-<figure><a href="switch-managed.webp"><img src="switch-managed.webp" alt="FortiSwitch 管理畫面，兩台核心交換器顯示已上線" loading="lazy"></a><figcaption>FortiGate 納管：目標核心交換器已上線（其他接入設備狀態非本次驗收重點）。</figcaption></figure>
-<figure><a href="mclag-cli.webp"><img src="mclag-cli.webp" alt="MCLAG ICL 診斷畫面及 Keepalive 計數" loading="lazy"></a><figcaption>MCLAG 診斷：ICL 已建立，對等設備有 Keepalive 封包收送紀錄。</figcaption></figure>
-</div>
-</details>
+### CoreSW MCLAG 設定成功畫面
+
+![MCLAG ICL 設定成功原始診斷截圖](mclag-cli.webp)
+
+*ICL Trunk 已建立，Keepalive 封包正常收送；依原圖僅補遮完整設備序號及 MAC 位址。點擊圖片可放大查看。*
+
+![FortiSwitch 管理畫面：兩台目標核心交換器已上線](switch-managed.webp)
+
+*核心交換器由 FortiGate 納管。其他接入設備狀態非本次驗收重點。*
 
 原先單台核心的設計風險，透過新增核心設備與冗餘架構規劃獲得改善方向；但仍需實際斷線與故障切換測試，才能驗證整體冗餘能力。
 
@@ -87,12 +90,15 @@ FortiSwitch 424E 系列的 10G SFP+ 介面數量有限，原先規劃已占滿�
 
 兩台設備皆為 FortiGate 91G。建立 HA 後，叢集已成功選出 Primary 與 Secondary，並取得心跳連線，但 Secondary 始終顯示 Out-of-Sync。這表示叢集通訊與主備選舉雖然已成立，卻不代表組態同步與備援功能完整。
 
-<details class="case-docs" open><summary>展開防火牆 HA 異常實際畫面</summary>
-<div class="hv-gallery-grid">
-<figure><a href="ha-gui.webp"><img src="ha-gui.webp" alt="FortiGate GUI 顯示主備角色但次要設備未同步" loading="lazy"></a><figcaption>GUI：Primary 與 Secondary 已識別，次要設備未同步。</figcaption></figure>
-<figure><a href="ha-cli.webp"><img src="ha-cli.webp" alt="get system ha status 顯示 HA A-P 與 in-sync、out-of-sync" loading="lazy"></a><figcaption>CLI：HA A-P 已成立主備角色，Checksum 對應組態同步狀態不一致。</figcaption></figure>
-</div>
-</details>
+### FW 未同步：實際 CLI 診斷
+
+![FW 未同步狀況原始截圖](ha-cli.webp)
+
+*使用者提供的原圖：主備選舉、Heartbeat 與組態同步狀態。由 in-sync / out-of-sync 可知角色已建立，但組態尚未完成同步。*
+
+![FortiGate GUI：次要設備未同步](ha-gui.webp)
+
+*GUI 顯示兩台設備的 HA 角色及次要設備未同步狀態。*
 
 ### 排查過程：從組態同步深入硬體相容性
 
@@ -134,21 +140,34 @@ get system ha status
 
 經封包檢視，發現終端收到的 IP 位址與預期 VLAN 的 DHCP 網段不符，進一步排查確認現場存在非授權 DHCP 回應來源。定位並隔離相關設備後，既有有線、無線網路與廠區服務恢復正常，並執行連線檢查。
 
-<details class="case-docs"><summary>展開原始施工事件紀錄</summary>
+<details class="case-docs hv-gallery" open><summary>完整施工事件紀錄（7 頁）</summary>
 <div class="hv-gallery-grid">
-<figure><a href="construction-01.webp"><img src="construction-01.webp" alt="施工事件紀錄：核心納管及 HA 未同步" loading="lazy"></a><figcaption>第一階段：HA 選舉、核心納管與異常排查。</figcaption></figure>
-<figure><a href="construction-02.webp"><img src="construction-02.webp" alt="施工事件紀錄：回復既有架構及網路復原" loading="lazy"></a><figcaption>第二階段：服務復原、DHCP 來源排除及連線驗證。</figcaption></figure>
+<figure><img src="event-01.webp" alt="施工事件紀錄封面"><figcaption>01｜施工事件紀錄</figcaption></figure>
+<figure><img src="construction-01.webp" alt="施工第一階段與進場紀錄"><figcaption>02｜HA 選舉、核心納管及異常排查</figcaption></figure>
+<figure><img src="construction-02.webp" alt="施工第二階段與服務復原"><figcaption>03｜回復既有架構、DHCP 排除與連線驗證</figcaption></figure>
+<figure><img src="ha-gui.webp" alt="防火牆未同步 GUI"><figcaption>04｜FW 未同步狀況（GUI）</figcaption></figure>
+<figure><img src="ha-cli.webp" alt="防火牆未同步 CLI 原圖"><figcaption>05｜FW 未同步狀況（CLI 原圖）</figcaption></figure>
+<figure><img src="switch-managed.webp" alt="CoreSW 被防火牆納管"><figcaption>06｜CoreSW 成功納管</figcaption></figure>
+<figure><img src="mclag-cli.webp" alt="CoreSW MCLAG 設定成功圖"><figcaption>07｜CoreSW MCLAG 設定成功（原圖補遮序號、MAC）</figcaption></figure>
 </div>
 </details>
 
 ## 作業計畫與驗收準則
 
-本案另有架構異動說明與作業計畫，涵蓋 ICL Trunk、Keepalive、腦裂（Split-Brain）風險、Checksum、效能與切換測試。以下為規劃文件節錄，不代表所有項目已實測完成。
+本案另有架構異動說明與作業計畫，涵蓋 ICL Trunk、Keepalive、腦裂（Split-Brain）風險、Checksum、效能與切換測試。以下按原簡報順序完整呈現 10 頁作業計畫；另提供完整 7 頁施工事件紀錄。為避免公開機密，客戶名稱及詳細接線埠位已遮蔽。原簡報中的「雙活」係架構規劃用語，防火牆實際採 HA A-P；頻寬與切換驗證為設計及測試目標，不代表最終已完成驗收。
 
-<details class="case-docs"><summary>展開作業計畫簡報</summary>
+<details class="case-docs hv-gallery" open><summary>完整專案說明與作業計畫簡報（10 頁）</summary>
 <div class="hv-gallery-grid">
-<figure><a href="icl-plan.webp"><img src="icl-plan.webp" alt="MCLAG ICL 與 Keepalive 設計及風險" loading="lazy"></a><figcaption>核心互連與 Split-Brain 風險管理規劃。</figcaption></figure>
-<figure><a href="verification-plan.webp"><img src="verification-plan.webp" alt="MCLAG、Checksum 與故障切換測試計畫" loading="lazy"></a><figcaption>拓樸、同步、效能與故障切換驗收計畫。</figcaption></figure>
+<figure><img src="plan-01.webp" alt="作業計畫封面"><figcaption>01｜作業計畫封面</figcaption></figure>
+<figure><img src="plan-02.webp" alt="專案說明與前言"><figcaption>02｜專案說明：核心網路高可用性升級</figcaption></figure>
+<figure><img src="plan-03.webp" alt="四階段作業計畫"><figcaption>03｜四階段作業計畫</figcaption></figure>
+<figure><img src="plan-04.webp" alt="備援防火牆設定與風險管控"><figcaption>04｜備援防火牆設定與風險管控</figcaption></figure>
+<figure><img src="plan-05.webp" alt="防火牆腦裂潛在風險"><figcaption>05｜防火牆 Split-Brain 潛在風險</figcaption></figure>
+<figure><img src="plan-06.webp" alt="防火牆腦裂復原作法"><figcaption>06｜風險應對及服務復原 SOP</figcaption></figure>
+<figure><img src="plan-07.webp" alt="核心交換器納管與連線"><figcaption>07｜核心交換器納管與連線</figcaption></figure>
+<figure><img src="icl-plan.webp" alt="核心交換器備援骨幹"><figcaption>08｜核心交換器備援骨幹建置</figcaption></figure>
+<figure><img src="verification-plan.webp" alt="MCLAG 驗證與壓力測試"><figcaption>09｜MCLAG 驗證與壓力測試計畫</figcaption></figure>
+<figure><img src="plan-10.webp" alt="去識別化接線資訊與鏈路功能"><figcaption>10｜鏈路功能與接線規劃（精確埠位已遮蔽）</figcaption></figure>
 </div>
 </details>
 
@@ -167,4 +186,4 @@ get system ha status
 
 遇到異常時，保留可回復路徑、優先恢復客戶營運，再依證據逐步收斂問題，是企業核心網路變更不可缺少的工程紀律。
 
-*公開版本僅保留技術要點及去識別化施工資料；原始文件、完整網路拓樸、接線表、設備序號、MAC、管理位址及組態檔不公開。*
+*公開版本僅保留技術要點及去識別化施工資料；原始 PDF、完整網路拓樸、未遮蔽完整接線表、完整設備序號、MAC、管理位址及組態檔不公開。*
