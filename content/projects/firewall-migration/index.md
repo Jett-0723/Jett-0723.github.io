@@ -67,7 +67,7 @@ draft: false
 <div><b>04　切換與驗收</b><span>確認必要業務服務、檢視新設備政策及授權狀態，整理交付紀錄。</span></div>
 </div>
 
-![FortiGate 91G 防火牆汰換成果簡報及新平台政策管理畫面](feature.webp)
+![FortiGate 91G 防火牆汰換成果簡報及新平台政策管理畫面](feature.original.webp)
 
 *專案簡報與實際 FortiGate Policy 畫面。簡報提及服務連續性目標；本公開案例未附完整測試紀錄，不以此聲稱量測為零中斷或特定政策減少比例。*
 
