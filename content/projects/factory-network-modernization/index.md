@@ -195,6 +195,10 @@ port trunk permit vlan [已遮蔽]
 
 透過升級控制器韌體，原先未能加入的 16 顆 AP 完成納管，最終控制器顯示 48 顆 AP 上線。此案例也提醒我：設備規格、授權數量及實際韌體版本的支援能力，必須在規劃階段一併確認。
 
+![Aruba 9012 控制器儀表板，顯示 48 顆 AP 上線](aruba-ap-dashboard.webp)
+
+*實際控制器驗證畫面：升級韌體後，Dashboard 顯示 48 顆 AP 上線，並呈現當下的用戶端連線及無線電頻道品質狀態。此為單一時間點的畫面。*
+
 參考資料：[HPE Aruba Networking — ArubaOS 8.12.0.0 Release Notes（第 9 頁，9012 控制器 AP 容量變更）](https://www.arubanetworks.com/techdocs/ArubaOS-8.x-Books/Release-Notes/812/ArubaOS-8.12.0.0-Release-Notes.pdf#page=9)。
 
 ## 原始專案簡報節錄
