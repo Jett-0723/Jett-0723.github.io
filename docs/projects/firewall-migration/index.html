@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ShareTech 眾至防火牆升級 FortiGate 91G 的企業網路資安案例，涵蓋跨品牌設定搬移、Firewall Policy、虛擬伺服器與 UTM 授權驗收。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>精密機械製造業｜ShareTech 防火牆汰換與 FortiGate 安全政策優化 · Jett Huang</title>
+<link rel="icon" href="../../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../portfolio.css">
+<script src="../../portfolio.js" defer></script>
+</head>
+<body><a class="skip" href="#main">跳至主要內容</a>
+<header class="site-header"><div class="wrap nav"><a href="../../index.html" class="brand"><span class="mark">JH</span>Jett Huang</a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">選單 ☰</button><nav class="nav-links" id="main-nav" aria-label="主選單"><a href="../../index.html">首頁</a><a href="../../projects/index.html" aria-current="page">作品集</a><a href="../../skills/index.html">技術專長</a><a href="../../about/index.html">關於我</a><a class="github" href="https://github.com/Jett-0723" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div></header>
+<main id="main" class="wrap"><article><header class="article-top"><div class="crumb"><a href="../../index.html">首頁</a> / <a href="../index.html">作品集</a> / 資訊安全</div><span class="tag">ShareTech · FortiGate 91G · Firewall Policy · NAT · UTM</span><h1>精密機械製造業｜ShareTech 防火牆汰換與 FortiGate 安全政策優化</h1><p class="summary">將既有 ShareTech 防火牆移轉至 FortiGate 91G，盤點舊有設定、轉換及優化 Firewall Policy，並以 UTM 訂閱權益與管理介面紀錄作為交付驗收佐證。</p><img class="hero-img" src="feature.webp" alt="精密機械製造業｜ShareTech 防火牆汰換與 FortiGate 安全政策優化 封面"></header><div class="article-grid"><div class="prose"><div class="case-metrics">
+<div><strong>ShareTech</strong><span>原有防火牆</span></div>
+<div><strong>91G</strong><span>FortiGate 新設備</span></div>
+<div><strong>UTM</strong><span>授權核對與交付驗收</span></div>
+</div>
+
+<h2 id="專案背景與目標">專案背景與目標</h2>
+<p>本案為精密機械製造業的防火牆汰換專案。原有 ShareTech（眾至）設備承載企業內外網路存取控制及既有對外服務；為提升資安防護與後續維運能力，改採 FortiGate 91G，並在設備切換過程中同步整理既有安全政策。</p>
+<p>跨廠牌汰換的核心並非將設定原封不動複製，而是理解原有規則及服務關係，再以新平台對應的組態邏輯重新建置，兼顧業務服務延續、資安風險及日後管理效率。</p>
+<h2 id="我的參與與技術範圍">我的參與與技術範圍</h2>
+<ul>
+<li>盤點原 ShareTech 防火牆的既有設定與安全規則。</li>
+<li>參與跨廠牌組態移轉，將原有網路與 Policy 設定對應至 FortiGate 91G。</li>
+<li>整理與優化 Firewall Policy，依業務用途及流量方向檢視存取需求。</li>
+<li>製作驗收與交付文件，包含設備資訊、UTM 正式訂閱內容及授權狀態比對。</li>
+</ul>
+<h2 id="跨廠牌防火牆移轉">跨廠牌防火牆移轉</h2>
+<div class="case-diagram" aria-label="防火牆移轉流程">
+<div class="case-diagram-kicker">FIREWALL MIGRATION</div>
+<div class="case-node case-node-muted"><b>ShareTech（眾至）防火牆</b><small>既有規則、物件與服務盤點</small></div>
+<div class="case-line"></div>
+<div class="case-node"><b>Configuration Migration · Policy Review</b><small>設定轉換、規則對應、服務存取檢查</small></div>
+<div class="case-line"></div>
+<div class="case-node case-node-highlight"><b>FortiGate 91G</b><small>新世代防火牆 · UTM 服務 · 驗收文件</small></div>
+<div class="case-diagram-foot">遷移流程概念圖，非客戶實際網路拓樸。</div>
+</div>
+
+<p>原 ShareTech 管理介面記錄涵蓋 LAN-to-WAN、WAN-to-LAN、WAN-to-DMZ、虛擬伺服器、端點 IP／MAC 清單及 Switch 管理資訊。這些項目在移轉前提供了原有環境的盤點依據。</p>
+<p><a href="sharetech-policy.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="sharetech-policy.webp" alt="原 ShareTech 防火牆設定及 Policy 盤點" /></a></p>
+<p><em>既有設備實際組態畫面；管理資訊、公網及內部位址、物件名稱、MAC 和精確服務埠已遮蔽。點擊圖片可放大。</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>設定盤點項目</th>
+<th>移轉及檢視重點</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LAN → WAN</td>
+<td>內部使用者與設備對外存取、放行及拒絕規則</td>
+</tr>
+<tr class="even">
+<td>WAN → LAN / DMZ</td>
+<td>對外服務允許範圍、來源與目的地、安全控管</td>
+</tr>
+<tr class="odd">
+<td>虛擬伺服器</td>
+<td>檢視既有 NAT／Port Forwarding 與 FortiGate VIP 的對應需求</td>
+</tr>
+<tr class="even">
+<td>網路與物件清單</td>
+<td>核對來源／目的位址物件、IP、MAC 及群組</td>
+</tr>
+<tr class="odd">
+<td>安全服務</td>
+<td>依實際需求與正式 UTM 授權比對防護功能</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上為原系統盤點與新平台的對應方向；未公開完整規則、實際位址、連接埠或原始組態。</p>
+<h2 id="firewall-policy-優化">Firewall Policy 優化</h2>
+<p>設定移轉也提供一次重新檢視既有安全政策的機會。舊設備中的規則包含多筆廣泛服務範圍及不同方向的存取控制，因此移轉時應以服務用途及實際業務需求為依據，而不是直接照抄所有歷史設定。</p>
+<div class="case-process">
+<div><b>01　盤點既有規則</b><span>整理來源與目的地、流量方向、服務及允許／拒絕動作。</span></div>
+<div><b>02　轉換設定</b><span>依 FortiGate 政策、位址及服務物件的組態結構重新對應。</span></div>
+<div><b>03　政策優化</b><span>檢視規則順序、必要的服務範圍與權限合理性，避免把不必要的既有規則直接沿用。</span></div>
+<div><b>04　切換與驗收</b><span>確認必要業務服務、檢視新設備政策及授權狀態，整理交付紀錄。</span></div>
+</div>
+
+<p><a href="feature.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="feature.webp" alt="FortiGate 91G 防火牆汰換成果簡報及新平台政策管理畫面" /></a></p>
+<p><em>專案簡報與實際 FortiGate Policy 畫面。簡報提及服務連續性目標；本公開案例未附完整測試紀錄，不以此聲稱量測為零中斷或特定政策減少比例。</em></p>
+<h2 id="utm-授權核對與驗收">UTM 授權核對與驗收</h2>
+<p>本案最初使用一個月的試用授權，之後切換至正式訂閱的 UTM License。驗收時，需確認 FortiGate 管理介面的授權狀態是否與正式合約的服務權益一致，而不是只查看所有圖示是否呈現綠色。</p>
+<p>正式合約文件包含以下服務類別：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>類別</th>
+<th>正式合約列示內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>設備維護</td>
+<td>硬體進階保固、韌體及一般更新、Premium 技術支援</td>
+</tr>
+<tr class="even">
+<td>網路威脅防護</td>
+<td>Advanced Malware Protection、FortiGuard IPS</td>
+</tr>
+<tr class="odd">
+<td>存取內容過濾</td>
+<td>URL、DNS 及影片過濾</td>
+</tr>
+<tr class="even">
+<td>郵件安全</td>
+<td>AntiSpam</td>
+</tr>
+<tr class="odd">
+<td>進階分析</td>
+<td>Attack Surface Security、AI-based Sandbox、DLP</td>
+</tr>
+<tr class="even">
+<td>移轉支援</td>
+<td>FortiConverter Service 8x5</td>
+</tr>
+</tbody>
+</table></div>
+<p>合約列示服務權益不等同所有功能皆已設定或啟用；實際套用範圍仍須依 Policy、安全設定、使用需求與測試結果確認。</p>
+<h3 id="試用授權與正式訂閱差異">試用授權與正式訂閱差異</h3>
+<p>由試用授權切換至正式訂閱後，部分未列入本案正式服務權益的項目會顯示到期。交付文件列舉 OT Security、SD-WAN Underlay、SD-WAN Overlay Controller、SD-WAN Orchestrator、IoT Detection 及 IPAM Cloud 等項目，並透過正式合約與授權狀態進行對照。</p>
+<p>因此，當管理介面顯示 Expired，正確的驗收方式是先比對已購買的服務權益，確認是否為未續訂的試用功能，再逐項檢查屬於正式合約的必要服務。原始文件記載該時點的授權狀態，不代表今日的續約或運作狀態。</p>
+<details class="case-docs hv-gallery" open><summary>UTM 授權與交付驗收文件（5 頁）</summary>
+<div class="hv-gallery-grid">
+<figure><a href="utm-01.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="utm-01.webp" alt="UTM 授權文件封面"></a><figcaption>01｜UTM 授權文件</figcaption></figure>
+<figure><a href="utm-02.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="utm-02.webp" alt="FortiGate 91G 設備資訊，序號及版本已遮蔽"></a><figcaption>02｜新防火牆設備資訊</figcaption></figure>
+<figure><a href="utm-03.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="utm-03.webp" alt="正式合約訂閱權益，註冊碼已遮蔽"></a><figcaption>03｜正式合約訂閱內容</figcaption></figure>
+<figure><a href="utm-04.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="utm-04.webp" alt="FortiGate 管理介面授權狀態"></a><figcaption>04｜FortiGate 管理介面授權檢視</figcaption></figure>
+<figure><a href="utm-05.webp" target="_blank" rel="noopener" aria-label="開啟原始圖片"><img loading="lazy" decoding="async" src="utm-05.webp" alt="Product Entitlements 權益列表，日期已遮蔽"></a><figcaption>05｜產品權益清單與試用授權比對</figcaption></figure>
+</div>
+</details>
+
+<h2 id="驗收與文件交付">驗收與文件交付</h2>
+<p>本案公開的工程佐證包括舊設備設定盤點、新設備 Policy 管理畫面、設備型號、正式授權合約服務項目及管理介面授權狀態，供日後維運與核對使用。</p>
+<p>完整的功能測試明細、逐項連線測試及客戶簽署驗收資料未於此公開版本呈現，故不將其列為已獨立確認的量測成果。</p>
+<h2 id="工程心得">工程心得</h2>
+<p>防火牆汰換不是單純換上一台效能更好的設備，而是一次重新理解企業網路存取行為與安全邊界的機會。透過設定盤點、政策優化及交付文件，讓移轉後的環境更容易管理，也讓後續維運有清楚的核對依據。</p>
+<p><em>公開版保留技術流程及去識別化文件畫面，未公開客戶名稱、公網 IP、內部網路資訊、MAC、完整設備序號、訂單／合約註冊資訊、授權日期及原始設定檔。</em></p>
+<div class="back-row"><a class="btn secondary" href="../index.html">← 返回作品集</a></div></div><aside class="toc" aria-label="文章目錄"><strong>文章目錄</strong><ul><li class=""><a href="#專案背景與目標">專案背景與目標</a></li><li class=""><a href="#我的參與與技術範圍">我的參與與技術範圍</a></li><li class=""><a href="#跨廠牌防火牆移轉">跨廠牌防火牆移轉</a></li><li class=""><a href="#firewall-policy-優化">Firewall Policy 優化</a></li><li class=""><a href="#utm-授權核對與驗收">UTM 授權核對與驗收</a></li><li class="sub"><a href="#試用授權與正式訂閱差異">試用授權與正式訂閱差異</a></li><li class=""><a href="#驗收與文件交付">驗收與文件交付</a></li><li class=""><a href="#工程心得">工程心得</a></li></ul></aside></div></article></main>
+<footer class="footer"><div class="wrap"><span>© Jett Huang · IT Infrastructure &amp; Cybersecurity</span><a href="https://github.com/Jett-0723" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+</body></html>
